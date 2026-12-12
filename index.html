@@ -24,6 +24,28 @@
             <p class="timestamp" id="quest-time">Востаннє оновлено: ще не було</p>
         </div>
 
+        <!-- Add to the Mini App HTML -->
+<button id="sendQuestButton" hidden>Надіслати завдання в чат</button>
+
+<script>
+const sendQuestButton = document.getElementById("sendQuestButton");
+let selectedQuest = "";
+
+function selectQuest(task) {
+    selectedQuest = task;
+    sendQuestButton.hidden = false;
+}
+
+sendQuestButton.addEventListener("click", () => {
+    if (!selectedQuest || !window.Telegram?.WebApp) return;
+
+    Telegram.WebApp.sendData(JSON.stringify({
+        type: "quest",
+        task: selectedQuest
+    }));
+});
+</script>
+
         <!-- Друга картка -->
         <div class="card">
             <h2>Наплічник</h2>
